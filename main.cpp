@@ -1,12 +1,20 @@
 #include <pcap/pcap.h>
+#include <netinet/if_ether.h>
+#include <netinet/ip.h>
+#include <netinet/tcp.h>
+#include <netinet/udp.h>
 #include <iostream>
-#include <typeinfo>
 
-/*
+
+
 void packetParser(u_char *user, const struct pcap_pkthdr *h, const u_char *bytes) {
-
+    if (user != nullptr) {
+        std::cout << "Random Shit Bruh" << std::endl;
+    }
+    std::cout << "Packet Length: " << h->len;
+    std::cout << " Source Destination MAC Address: " << bytes;
 }
-*/
+
 
 int main() {
     std::cout << "Welcome to Wireshark Copy\n" << std::endl;
@@ -68,14 +76,10 @@ int main() {
         std::cout << "Data link-layer value: " << dlt <<
                 "\nData link-layer name: " << pcap_datalink_val_to_name(dlt) << std::endl;
     }
-
     
-
-    /*
     if (pcap_loop(pchandle, 0, packetParser, nullptr) != 0) {
         std::cout << "ERROR: Packet loop did not start" << std::endl;
     }
-    */
 
     pcap_close(pchandle);
     pcap_freealldevs(alldevsp);
