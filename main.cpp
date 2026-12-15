@@ -2,11 +2,14 @@
 #include <iostream>
 #include <typeinfo>
 
+/*
+void packetParser(u_char *user, const struct pcap_pkthdr *h, const u_char *bytes) {
 
+}
+*/
 
 int main() {
     std::cout << "Welcome to Wireshark Copy\n" << std::endl;
-
 
     pcap_if_t* alldevsp;
     char errbuf[PCAP_ERRBUF_SIZE];
@@ -35,8 +38,46 @@ int main() {
         --pickedInterfaceIndex;
     }
 
-    std::cout << "Chosen Interface: " <<  pickedInterface->name;
+    std::cout << "Chosen Interface: " <<  pickedInterface->name << std::endl;
 
+    pcap_t* pchandle;
+    if (pcap_create(pickedInterface->name, errbuf) == nullptr) {
+        std::cout << errbuf << std::endl;
+        return -1;
+    }
+
+    pchandle = pcap_create(pickedInterface->name, errbuf);
+    std::cout << "Created PC Handle" << std::endl;
+
+    //set pcap to immediate mode to have packets always delivered as soon as they arrive
+    if (pcap_set_immediate_mode(pchandle, 1) == PCAP_ERROR_ACTIVATED) {
+        std::cout << "ERROR: Immediate mode not activated" << std::endl;
+    } else {
+        std::cout << "Setting to immediate mode" << std::endl;
+    }
+
+    if (pcap_activate(pchandle) != 0) {
+        std::cout << "PC Handle not activated" << std::endl;
+    } else {
+        std::cout << "PC Handle activated" << std::endl;
+    }
+
+    int dlt = 0;
+    if (pcap_datalink(pchandle) != PCAP_ERROR_NOT_ACTIVATED) {
+        dlt = pcap_datalink(pchandle);
+        std::cout << "Data link-layer value: " << dlt <<
+                "\nData link-layer name: " << pcap_datalink_val_to_name(dlt) << std::endl;
+    }
+
+    
+
+    /*
+    if (pcap_loop(pchandle, 0, packetParser, nullptr) != 0) {
+        std::cout << "ERROR: Packet loop did not start" << std::endl;
+    }
+    */
+
+    pcap_close(pchandle);
     pcap_freealldevs(alldevsp);
 
     return 0;
