@@ -76,9 +76,6 @@ void packetParser(u_char *user, const struct pcap_pkthdr *h, const u_char *bytes
         case 2054:
             std::cout << "ARP";
             break;
-        case 34525:
-            std::cout << "IPv6";
-            break;
     }
 
     std::cout << std::endl;
