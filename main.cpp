@@ -1,12 +1,46 @@
 #include <pcap/pcap.h>
 #include <netinet/if_ether.h>
 #include <netinet/ip.h>
+#include <arpa/inet.h>
 #include <netinet/tcp.h>
 #include <netinet/udp.h>
 #include <iomanip>
 #include <netinet/ether.h>
 #include <ctime>
 #include <iostream>
+
+void ipv4Parser(const u_char *bytes) {
+    const ip* packet = reinterpret_cast<const ip*>(bytes);
+
+    std::cout << " | LEN: " << ntohs(packet->ip_len);
+    
+    char src[16];
+    inet_ntop(AF_INET, &packet->ip_src, src, sizeof(src));
+    char dst[16];
+    inet_ntop(AF_INET, &packet->ip_dst, dst, sizeof(dst));
+    std::cout << " | " << src << " -> " << dst;
+
+    std::cout << " | TTL: " << +packet->ip_ttl;
+
+
+    int packetProtocol = +packet->ip_p;
+    std::cout << " | Protocol: ";
+
+    switch (packetProtocol) {
+        case 1:
+            std::cout << "ICMP";
+            break;
+        case 6:
+            std::cout << "TCP";
+            break;
+        case 17:
+            std::cout << "UDP";
+            break;
+        default:
+            std::cout << packetProtocol;
+            break;
+    }
+}
 
 void packetParser(u_char *user, const struct pcap_pkthdr *h, const u_char *bytes) {
     if (user != nullptr) {
@@ -37,6 +71,7 @@ void packetParser(u_char *user, const struct pcap_pkthdr *h, const u_char *bytes
     switch (etherType) {
         case 2048:
             std::cout << "IPv4";
+            ipv4Parser(bytes + sizeof(ether_header)); //or I couldve used &bytes[14]
             break;
         case 2054:
             std::cout << "ARP";
@@ -45,6 +80,7 @@ void packetParser(u_char *user, const struct pcap_pkthdr *h, const u_char *bytes
             std::cout << "IPv6";
             break;
     }
+
     std::cout << std::endl;
 }
 

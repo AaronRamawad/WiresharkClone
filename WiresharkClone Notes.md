@@ -50,3 +50,21 @@ After i have to activate the handle to start receiving the packets
 
 Now the problem i need to figure out is how to read the packets from the handle now
 
+
+
+(NOTE: I ENDED UP NOT SAVING THE NOTES FROM BEFORE SO I HAVE TO TRY RETYPE THEM)
+
+
+
+To read the packets from the handle i need to use structures to read the bytes properly instead of hardcoding it and having bugs in the future if a frame is abnormal.
+
+
+
+The structures that i use are from <netinet/if\_ether.h> and <netinet/ip.h>.
+
+To use the structures properly i have to reinterpret\_cast them so the compiler doesn't change anything but treats the pointer as either a ether\_header, ether\_addr, or ip.
+
+
+
+
+
