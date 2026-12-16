@@ -3,16 +3,25 @@
 #include <netinet/ip.h>
 #include <netinet/tcp.h>
 #include <netinet/udp.h>
+#include <netinet/ether.h>
 #include <iostream>
-
-
 
 void packetParser(u_char *user, const struct pcap_pkthdr *h, const u_char *bytes) {
     if (user != nullptr) {
-        std::cout << "Random Shit Bruh" << std::endl;
+        std::cout << "Making use of the user field" << std::endl;
     }
-    std::cout << "Packet Length: " << h->len;
-    std::cout << " Source Destination MAC Address: " << bytes;
+    
+    //Checks to see if we have enough bytes for a header
+    if (h->caplen < sizeof(ether_header)) return;
+    
+    const ether_header* eth = reinterpret_cast<const ether_header*>(bytes);
+    const ether_addr* dhost = reinterpret_cast<const ether_addr*>(eth->ether_dhost);
+    const ether_addr* shost = reinterpret_cast<const ether_addr*>(eth->ether_shost);
+
+    std::cout << "DHost: " << ether_ntoa(dhost);
+    std::cout << " | SHost: " << ether_ntoa(shost);
+    //ntohs converts 16 bit integers from network byte order(big-endian) to host byte horder(little-endian)
+    std::cout << " | Ether Type: " << ntohs(eth->ether_type) << '\n';
 }
 
 
