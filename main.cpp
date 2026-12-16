@@ -3,7 +3,9 @@
 #include <netinet/ip.h>
 #include <netinet/tcp.h>
 #include <netinet/udp.h>
+#include <iomanip>
 #include <netinet/ether.h>
+#include <ctime>
 #include <iostream>
 
 void packetParser(u_char *user, const struct pcap_pkthdr *h, const u_char *bytes) {
@@ -13,15 +15,37 @@ void packetParser(u_char *user, const struct pcap_pkthdr *h, const u_char *bytes
     
     //Checks to see if we have enough bytes for a header
     if (h->caplen < sizeof(ether_header)) return;
+
+    time_t packetTime = h->ts.tv_sec;
+    tm* local = localtime(&packetTime);
+
+    char buf[32];
+    strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", local);
     
+    std::cout << buf << '.' << std::setw(6) << std::setfill('0') << h->ts.tv_usec;
+
     const ether_header* eth = reinterpret_cast<const ether_header*>(bytes);
     const ether_addr* dhost = reinterpret_cast<const ether_addr*>(eth->ether_dhost);
     const ether_addr* shost = reinterpret_cast<const ether_addr*>(eth->ether_shost);
 
-    std::cout << "DHost: " << ether_ntoa(dhost);
+    std::cout << " | DHost: " << ether_ntoa(dhost);
     std::cout << " | SHost: " << ether_ntoa(shost);
-    //ntohs converts 16 bit integers from network byte order(big-endian) to host byte horder(little-endian)
-    std::cout << " | Ether Type: " << ntohs(eth->ether_type) << '\n';
+    std::cout << " | EtherType: ";
+    //ntohs converts 16 bit integers from network byte order(big-endian) to host byte horder(little-endian)    
+    int etherType = ntohs(eth->ether_type);
+
+    switch (etherType) {
+        case 2048:
+            std::cout << "IPv4";
+            break;
+        case 2054:
+            std::cout << "ARP";
+            break;
+        case 34525:
+            std::cout << "IPv6";
+            break;
+    }
+    std::cout << std::endl;
 }
 
 
