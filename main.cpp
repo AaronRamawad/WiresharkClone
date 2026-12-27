@@ -102,10 +102,13 @@ int main() {
 
     //write a input systemt to get the specific interface
     int pickedInterfaceIndex;
-
-    std::cout << "Pick a interface [1 - " << listCounter - 1 << "] you want to listen into: ";
-    std::cin >> pickedInterfaceIndex;
-
+    
+    do {
+        std::cout << "Pick a interface [1 - " << listCounter - 1 << "] you want to listen into: ";
+        std::cin >> pickedInterfaceIndex;
+    } while (pickedInterfaceIndex < 1 || pickedInterfaceIndex > listCounter - 1);
+   
+    
     pcap_if_t* pickedInterface = alldevsp;
     while (pickedInterfaceIndex - 1 != 0) {
         pickedInterface = pickedInterface->next;
