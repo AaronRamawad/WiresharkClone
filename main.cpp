@@ -95,7 +95,7 @@ int main() {
 
     std::cout << "List of Interfaces: " << std::endl;
     int listCounter = 1;
-    for (pcap_if_t* d = alldevsp; d->next != nullptr; d = d->next) {
+    for (pcap_if_t* d = alldevsp; d != nullptr; d = d->next) {
         std::cout << listCounter++ << ": " << d->name << '\n';
     }
     std::cout << std::endl;

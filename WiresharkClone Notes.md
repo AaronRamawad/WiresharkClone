@@ -66,7 +66,7 @@ To use the structures properly i have to reinterpret\_cast them so the compiler 
 
 
 
-Then i ran into a issue of how to dispaly the mac addresses properly. Intially i was gonna use a for loop to go through all 6 pairs then parse it back together but even if that would only be O(6), i thought it would be slow so i change the approach. 
+Then i ran into a issue of how to dispaly the mac addresses properly. Intially i was gonna use a for loop to go through all 6 pairs then parse it back together but even if that would only be O(6), i thought it would be slow so i change the approach.
 
 
 
@@ -74,7 +74,7 @@ Using the same reinterpret\_cast i converted the uint8\_t into a ether\_addr the
 
 
 
-Used a switch case logic to cleanly seperate what algorithms to use depending on the etherType of the packet. EtherType field tells whether the payload is a ipv4, arp, ipv6, or etc. 
+Used a switch case logic to cleanly seperate what algorithms to use depending on the etherType of the packet. EtherType field tells whether the payload is a ipv4, arp, ipv6, or etc.
 
 
 
@@ -116,11 +116,7 @@ Just like what i did for etherType i did the same for packet len, but not for tt
 
 
 
-Leaving it at that.
+Task for the next day or next time you touch this project.
 
-
-
-
-
-
+\-Add a promiscious mode to actual packet sniff.
 
