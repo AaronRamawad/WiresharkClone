@@ -120,3 +120,10 @@ Task for the next day or next time you touch this project.
 
 \-Add a promiscious mode to actual packet sniff.
 
+**12/27/2026**
+
+When i used claude to generate a README.md it also pointed out some limitations of the code. 
+
+I fixed the interfaces list since previously it didnt show the last interface in the list. Cutting it short. 
+
+Then I also validated the interface input so only a valid interface can be picked and there is no bug when type a number that is not in the list. 
