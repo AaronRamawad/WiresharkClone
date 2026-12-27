@@ -58,7 +58,6 @@ Example output (illustrative):
 
 ## Known limitations
 
-- The last interface in the system's list is not shown.
 - Interface input is not validated, so enter only a listed number.
 - Frames are always parsed as Ethernet, so output is wrong on interfaces with other link types.
 - IP, TCP and UDP headers are not decoded yet.
